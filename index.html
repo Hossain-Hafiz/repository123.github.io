@@ -1,1 +1,437 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hossain Hafiz - Profile</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+        html {
+            scroll-behavior: smooth;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: #0e1117;
+            color: #e6edf3;
+            margin: 0;
+            padding: 60px 28px;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            min-height: 100vh;
+            line-height: 1.75;
+        }
+        .page-wrap {
+            max-width: 1120px;
+            width: 100%;
+            display: flex;
+            gap: 65px;
+            align-items: flex-start;
+        }
+        
+        /* Minimal Sticky Sidebar */
+        .sidebar {
+            width: 220px;
+            flex-shrink: 0;
+            position: sticky;
+            top: 60px;
+            padding-top: 12px;
+        }
+        .sidebar-title {
+            font-size: 0.8em;
+            text-transform: uppercase;
+            letter-spacing: 1.6px;
+            color: #7d8590;
+            margin: 0 0 18px 16px;
+            font-weight: 600;
+        }
+        .nav-links {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        .nav-link {
+            text-decoration: none;
+            color: #8b949e;
+            padding: 13px 18px;
+            font-size: 1.05em;
+            border-radius: 12px;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .nav-link:hover {
+            color: #f0f6fc;
+            background-color: #161b22;
+        }
+        .nav-link.active {
+            color: #ffffff;
+            background-color: #1f2937;
+            font-weight: 600;
+        }
+
+        /* Main Profile Surface */
+        .main-content {
+            flex-grow: 1;
+            background-color: #161b22;
+            border: 1px solid #30363d;
+            border-radius: 22px;
+            padding: 75px 80px;
+            display: flex;
+            flex-direction: column;
+            gap: 130px;
+        }
+
+        /* Centered Hero Section */
+        .hero {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            padding: 25px 0 70px;
+            border-bottom: 1px solid #21262d;
+            scroll-margin-top: 60px;
+        }
+        .photo-frame {
+            width: 195px;
+            height: 195px;
+            border-radius: 50%;
+            background-color: #0d1117;
+            border: 3px dashed #484f58;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            margin-bottom: 30px;
+            padding: 8px;
+        }
+        .photo-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 50%;
+        }
+        .photo-note {
+            font-size: 0.88em;
+            color: #8b949e;
+            line-height: 1.45;
+            padding: 14px;
+        }
+        .hero h1 {
+            margin: 0;
+            font-size: 2.9em;
+            font-weight: 700;
+            color: #ffffff;
+            letter-spacing: -0.5px;
+        }
+        .school-tag {
+            margin: 12px 0 24px;
+            font-size: 1.15em;
+            color: #8b949e;
+        }
+        .bio-blurb {
+            max-width: 560px;
+            margin: 0 auto 32px;
+            font-size: 1.12em;
+            color: #c9d1d9;
+        }
+        .hero-links {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 14px;
+        }
+        .scratch-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background-color: #24d7fb;
+            color: #0d1117;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1.05em;
+            padding: 13px 26px;
+            border-radius: 12px;
+            transition: background-color 0.2s ease, transform 0.15s ease;
+        }
+        .scratch-btn:hover {
+            background-color: #24acfb;
+            transform: translateY(-2px);
+        }
+
+        /* Profile Sections */
+        .section {
+            scroll-margin-top: 60px;
+            padding-bottom: 20px;
+        }
+        #hobbies {
+            min-height: 65vh;
+        }
+        h2 {
+            font-size: 1.6em;
+            color: #ffffff;
+            margin: 0 0 30px;
+            font-weight: 600;
+        }
+        .item-list {
+            display: flex;
+            flex-direction: column;
+            gap: 26px;
+        }
+        .item {
+            background-color: #0d1117;
+            border: 1px solid #21262d;
+            border-radius: 16px;
+            padding: 26px 30px;
+            display: flex;
+            align-items: flex-start;
+            gap: 20px;
+        }
+        .item-emoji {
+            font-size: 1.55em;
+            line-height: 1.3;
+        }
+        .item-body {
+            flex-grow: 1;
+        }
+        .item-title {
+            font-weight: 600;
+            font-size: 1.15em;
+            color: #f0f6fc;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .item-desc {
+            margin: 8px 0 0;
+            color: #8b949e;
+            font-size: 1.05em;
+        }
+        .date-tag {
+            font-size: 0.82em;
+            font-weight: 600;
+            color: #79c0ff;
+            background-color: rgba(56, 139, 253, 0.12);
+            padding: 4px 13px;
+            border-radius: 20px;
+        }
+        .text-link {
+            color: #24d7fb;
+            text-decoration: none;
+            font-weight: 600;
+        }
+        .text-link:hover {
+            text-decoration: underline;
+        }
+
+        /* Mobile Layout */
+        @media (max-width: 840px) {
+            body {
+                padding: 24px 16px;
+            }
+            .page-wrap {
+                flex-direction: column;
+                gap: 24px;
+            }
+            .sidebar {
+                width: 100%;
+                position: sticky;
+                top: 0;
+                z-index: 10;
+                background-color: #0e1117;
+                padding: 12px 0;
+            }
+            .sidebar-title {
+                display: none;
+            }
+            .nav-links {
+                flex-direction: row;
+                justify-content: center;
+                flex-wrap: wrap;
+            }
+            .main-content {
+                padding: 40px 26px;
+                gap: 90px;
+            }
+            .section, .hero {
+                scroll-margin-top: 85px;
+            }
+            .hero h1 {
+                font-size: 2.2em;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="page-wrap">
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar">
+        <div class="sidebar-title">Sections</div>
+        <nav class="nav-links">
+            <a href="#about" class="nav-link active">About</a>
+            <a href="#goals" class="nav-link">Goals</a>
+            <a href="#achievements" class="nav-link">Achievements</a>
+            <a href="#hobbies" class="nav-link">Hobbies</a>
+        </nav>
+    </aside>
+
+    <!-- Main Profile Card -->
+    <main class="main-content">
+        <!-- Centered Hero Intro -->
+        <header id="about" class="hero">
+            <div class="photo-frame">
+                <img src="c:\Users\shazz\Downloads\pixil-frame-0 (31).png" alt="Profile photo" onerror="this.style.display='none'; document.getElementById('fallback-note').style.display='block';">
+                <span id="fallback-note" class="photo-note" style="display: none;"></span>
+            </div>
+
+            <h1>Hossain Hafiz</h1>
+            <div class="school-tag">Grade 5 Gifted • Selwyn Public School</div>
+            
+            <p class="bio-blurb">
+                Hi! I'm Hossain, a Grade 5 Gifted student at Selwyn Public School. I enjoy coding games on Scratch, creating pixel art, learning about science, and I'm planning towards creating a major invention.
+            </p>
+
+            <div class="hero-links">
+                <a href="https://scratch.mit.edu/users/Penguin50500/" target="_blank" rel="noopener noreferrer" class="scratch-btn">
+                    My Scratch Account (@Penguin50500)
+                </a>
+                <a href="https://www.pixilart.com/pixelly-penguin" target="_blank" rel="noopener noreferrer" class="scratch-btn">
+                    My Pixilart Account (@Pixelly-Penguin)
+                </a>
+                <a href="https://www.youtube.com/@Pixil_penguin" target="_blank" rel="noopener noreferrer" class="scratch-btn">
+                    My YouTube Channel (@Pixil_penguin)
+                </a>
+            </div>
+        </header>
+
+        <!-- Goals Section -->
+        <section id="goals" class="section">
+            <h2>My Future Goals</h2>
+            <div class="item-list">
+                <div class="item">
+                    <div class="item-body">
+                        <div class="item-title">Become a Scientist</div>
+                        <p class="item-desc">Study science and create experiments.</p>
+                    </div>
+                </div>
+                <div class="item">
+                    <div class="item-body">
+                        <div class="item-title">Invent One Major Invention</div>
+                        <p class="item-desc">Create and design a major invention.</p>
+                    </div>
+                </div>
+                <div class="item">
+                    <div class="item-body">
+                        <div class="item-title">Earn $1,000,000</div>
+                        <p class="item-desc">Reach a major financial milestone in my life.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Achievements Section -->
+        <section id="achievements" class="section">
+            <h2>Achievements and Successes</h2>
+            <div class="item-list">
+                <div class="item">
+                    <div class="item-body">
+                        <div class="item-title">
+                            <span>Beaver Computing Challenge: Distinction Award</span>
+                            <span class="date-tag">December 2026</span>
+                        </div>
+                        <p class="item-desc">Earned Distinction for excellent problem-solving and thinking capabilities.</p>
+                    </div>
+                </div>
+                <div class="item">
+                    <div class="item-body">
+                        <div class="item-title">Spelling Bee Winner</div>
+                        <p class="item-desc">Won first place in the spelling bee competition of the 2025 Selwyn PS spelling bee.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Hobbies Section -->
+        <section id="hobbies" class="section">
+            <h2>Hobbies &amp; Interests</h2>
+            <div class="item-list">
+                <div class="item">
+                    <div class="item-body">
+                        <div class="item-title">Coding Scratch Games</div>
+                        <p class="item-desc">
+                            I create games on my <a href="https://scratch.mit.edu/users/Penguin50500/" target="_blank" rel="noopener noreferrer" class="text-link">Scratch account</a>, including <em>Snowy Clicker</em>, <em>Mouse rockets</em>, and <em>Music Maker</em>.
+                        </p>
+                    </div>
+                </div>
+                <div class="item">
+                    <div class="item-body">
+                        <div class="item-title">Pixel Art</div>
+                        <p class="item-desc">
+                            I draw digital pixel art and share my gallery on my <a href="https://www.pixilart.com/pixelly-penguin" target="_blank" rel="noopener noreferrer" class="text-link">Pixilart account</a> (@Pixelly-Penguin).
+                        </p>
+                    </div>
+                </div>
+                <div class="item">
+                    <div class="item-body">
+                        <div class="item-title">YouTube Content Creation</div>
+                        <p class="item-desc">
+                            I share videos on my <a href="https://www.youtube.com/@Pixil_penguin" target="_blank" rel="noopener noreferrer" class="text-link">YouTube channel</a> (@Pixil_penguin).
+                        </p>
+                    </div>
+                </div>
+                <div class="item">
+                    <div class="item-body">
+                        <div class="item-title">Gardening and Botany</div>
+                        <p class="item-desc">I keep a small garden and water the plants occasionally.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+</div>
+
+<script>
+    const navLinks = document.querySelectorAll('.nav-link');
+    const sections = document.querySelectorAll('#about, .section');
+    let isClicking = false;
+
+    navLinks.forEach(link => {
+        link.addEventListener('click', () => {
+            isClicking = true;
+            navLinks.forEach(l => l.classList.remove('active'));
+            link.classList.add('active');
+            setTimeout(() => { isClicking = false; }, 800);
+        });
+    });
+
+    window.addEventListener('scroll', () => {
+        if (isClicking) return;
+
+        let current = '';
+        sections.forEach(section => {
+            const rect = section.getBoundingClientRect();
+            if (rect.top <= 160) {
+                current = section.getAttribute('id');
+            }
+        });
+
+        if (current) {
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === '#' + current) {
+                    link.classList.add('active');
+                }
+            });
+        }
+    });
+</script>
+
+</body>
+</html>
 
